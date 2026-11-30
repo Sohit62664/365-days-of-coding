@@ -31,3 +31,45 @@ class Solution {
         return 1 + Math.max(left , right) ;
     }
 }
+
+
+
+/*Structure of binary tree Node
+class Node {
+    int data;
+    Node left;
+    Node right;
+    Node(int data) {
+        this.data = data;
+        left = right = null;
+    }
+};*/
+class Pair{
+    int hight ;
+    int diameter;
+    
+    Pair(int hight , int diameter){
+        this.hight = hight ;
+        this.diameter = diameter;
+    }
+}
+class Solution {
+    public int diameter(Node root) {
+        // code here
+        return f(root).diameter;
+    }
+    
+    Pair f(Node root){
+        if(root == null) return new Pair(0 , 0);
+        
+        
+        Pair left = f(root.left);
+        Pair right = f(root.right);
+        
+        int hight= 1 + Math.max(left.hight , right.hight);
+        
+        int diameter = Math.max(left.hight + right.hight , Math.max(left.diameter , right.diameter));
+        
+        return new Pair(hight , diameter);
+    }
+}
