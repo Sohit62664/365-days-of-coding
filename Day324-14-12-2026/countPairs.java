@@ -72,3 +72,42 @@ class Solution {
         return sum;
     }
 }
+
+
+class Solution {
+    public long countPairs(int[] nums, int d) {
+        int n = nums.length;
+        // int sum[] = new int[n];
+        long ans = 0;
+        HashMap<Integer, Integer> map = new HashMap<>();
+        Queue<Integer> q = new ArrayDeque<>();
+
+        for (int i = 0; i < n; i++) {
+            int sum = digisum(nums[i]);
+            q.offer(sum);
+            if (map.containsKey(sum)) {
+                ans += map.get(sum);
+            }
+
+            if (q.size() >= d) {
+                int t = q.poll();
+                map.put(t, map.getOrDefault(t, 0) + 1);
+
+            }
+
+        }
+
+        return ans;
+    }
+
+    int digisum(int num) {
+        int sum = 0;
+
+        while (num != 0) {
+            sum += num % 10;
+            num /= 10;
+        }
+
+        return sum;
+    }
+}
