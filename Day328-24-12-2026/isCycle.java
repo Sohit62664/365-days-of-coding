@@ -39,3 +39,48 @@ class Solution {
     return false;
   }
 }
+
+
+
+//Using DFS 
+
+class Pair {
+  int i, j;
+  Pair(int i, int j) {
+    this.i = i; // curr
+    this.j = j; // parent
+  }
+}
+
+class Solution {
+  public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+    // Code here
+    int n = adj.size();
+    boolean flag = false;
+
+    boolean visited[] = new boolean[n];
+    for (int i = 0; i < n; i++) {
+      if (!visited[i]) {
+        // visited[i] = true;
+         if(dfs(i, -1, adj, visited)) return true ;
+      }
+    }
+
+    return false ;
+  }
+
+  boolean dfs(int u, int parent, ArrayList<ArrayList<Integer>> adj,
+              boolean[] visited) {
+        
+        visited[u] = true ;
+    for (int nei : adj.get(u)) {
+      if (!visited[nei]) {
+        
+        if (dfs(nei, u, adj, visited))
+          return true;
+      } else if (nei != parent)
+        return true;
+    }
+    return false;
+  }
+}
