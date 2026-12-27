@@ -36,3 +36,55 @@ class Solution {
         st.push(u);
     }
 }
+
+
+
+//BFS + the concept of indegree 
+
+
+class Solution {
+  ArrayList<Integer> topoSort(ArrayList<ArrayList<Integer>> adj) {
+    // code here
+    // Using khan's Algo
+    int n = adj.size();
+
+    int indegree[] = new int[n];
+
+    for (int i = 0; i < n; i++) {
+      for (int v : adj.get(i)) {
+        indegree[v]++;
+      }
+    }
+
+    // Process the indegree First
+
+    Queue<Integer> q = new ArrayDeque<>();
+    // boolean visited [] = new boolean[n] ;
+
+    for (int i = 0; i < n; i++) {
+      if (indegree[i] == 0) {
+        q.offer(i);
+      }
+    }
+    
+    // the node is only processed when no indegree become 0 ;
+
+    ArrayList<Integer> ans = new ArrayList<>();
+    while (!q.isEmpty()) {
+      int t = q.poll();
+      ans.add(t); // Since there is no concept of visited twice so we have written outside 
+
+      for (int x : adj.get(t)) {
+        indegree[x]--;
+        if (indegree[x] == 0) {
+          q.offer(x);
+        }
+
+        // if the mnode came back again it's indegree becomme negative so not
+        // processed
+      }
+    }
+
+    return ans;
+  }
+}
